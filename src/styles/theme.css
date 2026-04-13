@@ -1,0 +1,25 @@
+@theme {
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-background: #fafaf5;
+  --color-surface: #fafaf5;
+  --color-surface-container-low: #f4f4ef;
+  --color-surface-container: #eeeee9;
+  --color-surface-container-high: #e8e8e3;
+  --color-surface-container-highest: #e3e3de;
+  --color-surface-variant: #e3e3de;
+  --color-on-surface: #1a1c19;
+  --color-on-surface-variant: #444748;
+  --color-outline: #747878;
+  --color-outline-variant: #c4c7c7;
+  --color-secondary: #775a19;
+
+  --font-sans: "IBM Plex Sans Arabic", "Inter", sans-serif;
+  --font-headline: "Manrope", "IBM Plex Sans Arabic", sans-serif;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  --shadow-soft: 0 20px 40px rgba(26, 28, 25, 0.06);
+}

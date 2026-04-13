@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luxe Nile - إدارة الطلبات</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#b4cdb8",
+                    "on-primary-fixed-variant": "#474746",
+                    "surface": "#fafaf5",
+                    "on-background": "#1a1c19",
+                    "surface-dim": "#dadad5",
+                    "on-tertiary-container": "#728977",
+                    "surface-bright": "#fafaf5",
+                    "on-tertiary-fixed-variant": "#364c3c",
+                    "surface-tint": "#5f5e5e",
+                    "primary": "#000000",
+                    "on-primary-container": "#858383",
+                    "tertiary": "#000000",
+                    "inverse-on-surface": "#f1f1ec",
+                    "on-surface": "#1a1c19",
+                    "tertiary-fixed": "#d0e9d4",
+                    "outline-variant": "#c4c7c7",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#1c1b1b",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#2f312e",
+                    "primary-fixed": "#e5e2e1",
+                    "surface-variant": "#e3e3de",
+                    "secondary-fixed": "#ffdea5",
+                    "tertiary-container": "#0b2013",
+                    "surface-container-highest": "#e3e3de",
+                    "surface-container": "#eeeee9",
+                    "secondary-fixed-dim": "#e9c176",
+                    "secondary-container": "#fed488",
+                    "background": "#fafaf5",
+                    "on-tertiary-fixed": "#0b2013",
+                    "on-surface-variant": "#444748",
+                    "primary-container": "#1c1b1b",
+                    "outline": "#747878",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e8e8e3",
+                    "inverse-primary": "#c8c6c5",
+                    "secondary": "#775a19",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-secondary-container": "#785a1a",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f4f4ef",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "on-secondary-fixed": "#261900"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"],
+                    "arabic": ["IBM Plex Sans Arabic"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopNavBar Execution -->
+<nav class="fixed top-0 w-full z-50 bg-[#fafaf5]/70 dark:bg-[#1A1A1A]/70 backdrop-blur-xl">
+<div class="flex flex-row-reverse justify-between items-center w-full px-8 py-4 max-w-[1920px] mx-auto">
+<div class="flex items-center gap-8">
+<div class="text-2xl font-black tracking-tighter text-black dark:text-white uppercase">AL-ATELIER</div>
+<div class="hidden md:flex flex-row-reverse items-center gap-6 font-['IBM_Plex_Sans_Arabic'] font-medium text-sm tracking-wide">
+<a class="text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors" href="#">Collections</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors" href="#">New Arrivals</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors" href="#">Signature Pieces</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors" href="#">Journal</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="cursor-pointer active:scale-95 hover:opacity-80 transition-all duration-300 text-black dark:text-white">
+<span class="material-symbols-outlined">person</span>
+</button>
+<button class="cursor-pointer active:scale-95 hover:opacity-80 transition-all duration-300 text-black dark:text-white">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</div>
+</div>
+<div class="bg-gradient-to-b from-[#e3e3de] to-transparent h-[1px] opacity-20"></div>
+</nav>
+<div class="flex pt-20">
+<!-- SideNavBar Execution (Filters for Orders) -->
+<aside class="h-full w-80 fixed right-0 border-l border-[#e3e3de]/20 bg-[#f4f4ef] dark:bg-[#1c1b1b] shadow-[-20px_0_40px_rgba(0,0,0,0.02)] hidden lg:block overflow-y-auto">
+<div class="flex flex-col gap-6 p-8 rtl">
+<div class="mb-4">
+<h2 class="font-['IBM_Plex_Sans_Arabic'] text-xl font-bold text-black dark:text-white">تصفية النتائج</h2>
+<p class="text-gray-500 text-sm">تخصيص عرض الطلبات</p>
+</div>
+<nav class="flex flex-col gap-2">
+<button class="flex items-center gap-4 px-4 py-3 text-black dark:text-white font-bold bg-[#e3e3de] dark:bg-[#2a2a2a] rounded-l-xl transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined">category</span>
+<span>جميع الطلبات</span>
+</button>
+<button class="flex items-center gap-4 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-[#e3e3de]/50 dark:hover:bg-[#2a2a2a]/50 rounded-l-xl transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined">payments</span>
+<span>بانتظار الدفع</span>
+</button>
+<button class="flex items-center gap-4 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-[#e3e3de]/50 dark:hover:bg-[#2a2a2a]/50 rounded-l-xl transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>قيد الشحن</span>
+</button>
+<button class="flex items-center gap-4 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-[#e3e3de]/50 dark:hover:bg-[#2a2a2a]/50 rounded-l-xl transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined">straighten</span>
+<span>طلبات خاصة</span>
+</button>
+<button class="flex items-center gap-4 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-[#e3e3de]/50 dark:hover:bg-[#2a2a2a]/50 rounded-l-xl transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined">texture</span>
+<span>أرشيف الطلبات</span>
+</button>
+</nav>
+<div class="mt-8 pt-8 border-t border-[#e3e3de]">
+<div class="bg-surface-container-highest p-4 rounded-xl">
+<span class="text-xs font-bold text-secondary uppercase tracking-widest block mb-2">إحصائيات سريعة</span>
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium">طلبات اليوم</span>
+<span class="font-bold">12</span>
+</div>
+<div class="w-full bg-surface-dim h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:mr-80 px-6 py-8 md:px-12">
+<!-- Header Section -->
+<header class="mb-10 flex flex-col md:flex-row justify-between items-end gap-6">
+<div>
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2 font-headline">إدارة الطلبات</h1>
+<p class="text-on-surface-variant text-lg">لوحة تحكم Luxe Nile - تتبع وتحديث حالة طلبات العملاء</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-high text-on-surface px-6 py-3 rounded-full font-bold flex items-center gap-2 hover:opacity-80 transition-all">
+<span class="material-symbols-outlined">download</span>
+                        تصدير البيانات
+                    </button>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold flex items-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined">add</span>
+                        طلب جديد
+                    </button>
+</div>
+</header>
+<!-- KPI Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
+<div class="bg-surface-container-low p-6 rounded-2xl">
+<span class="text-xs font-bold text-secondary uppercase tracking-widest block mb-4">إجمالي المبيعات</span>
+<div class="text-3xl font-black text-primary">١٤٢,٥٠٠ <span class="text-sm font-normal text-on-surface-variant">ج.م</span></div>
+<div class="mt-2 text-xs text-green-600 font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                        ١٢٪+ عن الشهر الماضي
+                    </div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl border-r-4 border-error">
+<span class="text-xs font-bold text-secondary uppercase tracking-widest block mb-4">بانتظار الإجراء</span>
+<div class="text-3xl font-black text-primary">٨</div>
+<p class="text-sm text-on-surface-variant mt-2">طلبات تتطلب اهتماماً فورياً</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl">
+<span class="text-xs font-bold text-secondary uppercase tracking-widest block mb-4">قيد الشحن</span>
+<div class="text-3xl font-black text-primary">٢٤</div>
+<p class="text-sm text-on-surface-variant mt-2">طرود في طريقها للعملاء</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl">
+<span class="text-xs font-bold text-secondary uppercase tracking-widest block mb-4">متوسط قيمة الطلب</span>
+<div class="text-3xl font-black text-primary">٤,٨٠٠ <span class="text-sm font-normal text-on-surface-variant">ج.م</span></div>
+<p class="text-sm text-on-surface-variant mt-2">خلال آخر ٣٠ يوم</p>
+</div>
+</div>
+<!-- Orders Table Container -->
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm border border-outline-variant/15">
+<div class="p-6 flex justify-between items-center border-b border-outline-variant/10">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl pr-10 focus:ring-1 focus:ring-primary text-sm py-3" placeholder="البحث برقم الطلب أو اسم العميل..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined">filter_list</span></button>
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined">sort</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-sm font-bold uppercase tracking-wide">
+<th class="px-6 py-4">رقم الطلب</th>
+<th class="px-6 py-4">العميل</th>
+<th class="px-6 py-4">واتساب</th>
+<th class="px-6 py-4">التاريخ</th>
+<th class="px-6 py-4">المبلغ الإجمالي</th>
+<th class="px-6 py-4">الحالة</th>
+<th class="px-6 py-4">الإجراءات</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Order Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-5 font-bold text-primary">#LN-89012</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-bold text-primary text-xs">أم</div>
+<div>
+<div class="font-bold">أحمد محمد</div>
+<div class="text-xs text-on-surface-variant">القاهرة، مدينة نصر</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-body text-sm">+20 100 123 4567</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">٢٤ أكتوبر ٢٠٢٣</td>
+<td class="px-6 py-5 font-bold">٥,٤٠٠ ج.م</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-700"></span>
+                                        قيد الانتظار
+                                    </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-surface-variant rounded-full transition-all" title="View Details">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="p-2 text-primary hover:bg-surface-variant rounded-full transition-all" title="Change Status">
+<span class="material-symbols-outlined">edit_square</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Order Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-5 font-bold text-primary">#LN-89011</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center font-bold text-primary text-xs">سم</div>
+<div>
+<div class="font-bold">سارة محمود</div>
+<div class="text-xs text-on-surface-variant">الإسكندرية، جليم</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-body text-sm">+20 112 987 6543</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">٢٣ أكتوبر ٢٠٢٣</td>
+<td class="px-6 py-5 font-bold">١٢,٨٠٠ ج.م</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700 flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>
+                                        تم التواصل
+                                    </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-surface-variant rounded-full transition-all"><span class="material-symbols-outlined">visibility</span></button>
+<button class="p-2 text-primary hover:bg-surface-variant rounded-full transition-all"><span class="material-symbols-outlined">edit_square</span></button>
+</div>
+</td>
+</tr>
+<!-- Order Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-5 font-bold text-primary">#LN-89010</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-primary text-xs">يم</div>
+<div>
+<div class="font-bold">ياسين منير</div>
+<div class="text-xs text-on-surface-variant">المنصورة، المشاية</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-body text-sm">+20 155 443 2211</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">٢٣ أكتوبر ٢٠٢٣</td>
+<td class="px-6 py-5 font-bold">٣,١٥٠ ج.م</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-700 flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-purple-700"></span>
+                                        قيد الشحن
+                                    </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-surface-variant rounded-full transition-all"><span class="material-symbols-outlined">visibility</span></button>
+<button class="p-2 text-primary hover:bg-surface-variant rounded-full transition-all"><span class="material-symbols-outlined">edit_square</span></button>
+</div>
+</td>
+</tr>
+<!-- Order Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-5 font-bold text-primary">#LN-89009</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed-dim flex items-center justify-center font-bold text-primary text-xs">لم</div>
+<div>
+<div class="font-bold">ليلى محمود</div>
+<div class="text-xs text-on-surface-variant">الجيزة، الشيخ زايد</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-body text-sm">+20 120 555 0000</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">٢٢ أكتوبر ٢٠٢٣</td>
+<td class="px-6 py-5 font-bold">٨,٩٠٠ ج.م</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700 flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-green-700"></span>
+                                        مكتمل
+                                    </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-surface-variant rounded-full transition-all"><span class="material-symbols-outlined">visibility</span></button>
+<button class="p-2 text-primary hover:bg-surface-variant rounded-full transition-all"><span class="material-symbols-outlined">edit_square</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 bg-surface-container-low flex justify-between items-center border-t border-outline-variant/10">
+<div class="text-sm text-on-surface-variant">عرض ١-٤ من أصل ٤٨ طلب</div>
+<div class="flex gap-1">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold">١</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface transition-colors">٢</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface transition-colors">٣</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar Execution (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full h-20 flex justify-around items-center px-6 pb-safe lg:hidden bg-[#fafaf5]/70 dark:bg-[#1A1A1A]/70 backdrop-blur-2xl z-50 rounded-t-[2rem] border-t border-[#e3e3de]/15 shadow-[0_-10px_40px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 hover:scale-110 transition-transform active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['IBM_Plex_Sans_Arabic'] text-[10px] uppercase font-bold tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-black dark:bg-white text-white dark:text-black rounded-full w-12 h-12 mb-2 hover:scale-110 transition-transform active:scale-90 duration-150 shadow-lg" href="#">
+<span class="material-symbols-outlined">storefront</span>
+</a>
+<a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 hover:scale-110 transition-transform active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-['IBM_Plex_Sans_Arabic'] text-[10px] uppercase font-bold tracking-widest mt-1">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 hover:scale-110 transition-transform active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['IBM_Plex_Sans_Arabic'] text-[10px] uppercase font-bold tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+<!-- Details Quick View Drawer (Mockup State) -->
+<div class="fixed inset-y-0 left-0 w-full md:w-[450px] bg-surface z-[60] shadow-2xl translate-x-full transition-transform duration-500 hidden" id="orderDrawer">
+<!-- Hidden by default, added for structure -->
+</div>
+</body></html>
